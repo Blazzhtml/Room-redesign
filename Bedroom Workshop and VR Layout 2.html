@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bedroom Workshop and VR Layout</title>
+<meta name="claude:search" content="A bedroom layout planner that sets up a VR play area and a workshop with a desk, a 3D printer stand and honeycomb wall storage. Rotate a 3D model, compare before and after floor plans, and view wall elevations.">
+<style>
+:root{--bg:#f5f3ef;--card:#fff;--tx:#1d1d1f;--mu:#666;--ln:#ddd}
+@media (prefers-color-scheme:dark){:root{--bg:#151517;--card:#202024;--tx:#eee;--mu:#aaa;--ln:#38383e}}
+body{margin:0;font:15px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+main{max-width:860px;margin:auto;padding:14px}
+h1{font-size:22px;margin:6px 0}h2{font-size:17px;margin:0 0 8px}
+section{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px;margin:12px 0}
+p,li{margin:4px 0}.mu{color:var(--mu);font-size:13px}
+a{color:#3b8ee0}
+button{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid var(--ln);background:var(--card);color:var(--tx);margin:0 4px 6px 0}
+button.on{background:#e08f30;color:#111;border-color:#e08f30}
+svg{width:100%;height:auto;display:block}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Your workshop + VR room</h1>
+<p class="mu">Estimated size: 12 × 12 ft with an 8 ft ceiling, scaled from your drawings. Measure before buying anything.</p>
+
+<section>
+<h2>3D view</h2>
+<div id="views"></div>
+<div id="v3" style="height:min(70vh,520px);touch-action:none;border-radius:8px;overflow:hidden"></div>
+<p class="mu">Drag to rotate. Pinch or scroll to zoom. The green floor is your VR area.</p>
+</section>
+
+<section>
+<h2>Floor plan</h2>
+<button id="bNew" class="on">New layout</button><button id="bOld">Current</button>
+<svg id="plan" viewBox="-8 -10 160 164"></svg>
+<p id="stat"></p>
+</section>
+
+<section>
+<h2>Walls: the up-and-down storage</h2>
+<p><b>Right wall</b> (bed and desk)</p><svg id="eR" viewBox="-4 -4 152 106"></svg>
+<p><b>Left wall</b> (hex shelf and cabinet)</p><svg id="eL" viewBox="-4 -4 152 106"></svg>
+</section>
+
+<section>
+<h2>The setup</h2>
+<ul>
+<li><b>VR area:</b> about 6.4 × 8 ft of clear floor, with the chair pushed in.</li>
+<li><b>Workbench:</b> your desk and the new table end to end on the right wall.</li>
+<li><b>Desk + bed:</b> the desk starts right beside the bed, so you can sit on the edge and reach your work.</li>
+<li><b>Bed:</b> along the window wall, top right.</li>
+<li><b>Dresser:</b> under the window next to the bed. <b>Cabinet:</b> bottom left corner, clear of the sliding closet.</li>
+</ul>
+<h2>Honeycomb wall (3D printed)</h2>
+<ul>
+<li>Above the desk: about 62 × 24 in. Above the bed: about 40 × 24 in for light things.</li>
+</ul>
+<h2>Hex shelf (left wall)</h2>
+<ul>
+<li>Four hexagons, about 54 in wide × 37 in tall and 8 in deep, with the bottom 38 in off the floor. It stays outside the VR area.</li>
+<li>Closest model I found: <a href="https://makerworld.com/en/models/1282310-hex-shelf-modular-wall-system">Hex Shelf – Modular Wall System</a>. You print the connectors and use 200 × 16 mm wooden boards, or print the boards with its board file.</li>
+<li>This shape takes about 20 side boards of 275 mm, plus any inner shelves. Check the model page before cutting.</li>
+<li>Screw it to the wall with anchors or into studs.</li>
+</ul>
+<h2>Cords (black lines, red dots are outlets)</h2>
+<ul>
+<li><b>Desk:</b> PC and monitor go to a power strip under the desk, then to the wall.</li>
+<li><b>New table:</b> printer plugs into the table's outlet, and the table plugs into the wall.</li>
+<li><b>Extruder:</b> from the wall by the closet to the cabinet side.</li>
+<li><b>VR charger:</b> small shelf under the hex shelf.</li>
+<li><b>Fog diffuser:</b> top back left of the dresser, cord down behind it.</li>
+<li>Outlet spots are guesses, so match them to your real ones. Give the printer and extruder their own wall outlets if you can, and don't chain power strips.</li>
+<li>Keep the diffuser's mist away from the PC, printer and filament.</li>
+</ul>
+<h2>Before playing VR</h2>
+<ul>
+<li>Draw your headset boundary a little inside the green area.</li>
+<li>Clear cords and filament off the floor, and watch for ceiling fans or low lights.</li>
+</ul>
+<h2>Check first</h2>
+<ul>
+<li>The bed and dresser cover the lower part of the window.</li>
+<li>Printing in a bedroom gives off fumes, so use an enclosure or filter and air the room.</li>
+</ul>
+</section>
+<section>
+<h2>3D print links</h2>
+<ol>
+<li><a href="https://makerworld.com/en/models/22521">Honeycomb wall (the one from your screenshot)</a> <span class="mu">(desk and bed walls)</span></li>
+<li><a href="https://makerworld.com/en/models/189584">Honeycomb tool holders</a> <span class="mu">(above the desk)</span></li>
+<li><a href="https://www.printables.com/model/611468-hanging-small-storage-bin-for-honeycomb-wall-multi">Hanging small parts bins</a> <span class="mu">(above the desk)</span></li>
+<li><a href="https://makerworld.com/models/2397851">Power strip holder, any size</a> <span class="mu">(under the desk)</span></li>
+<li><a href="https://makerworld.com/en/models/745434-cable-clips">Cable clips</a> <span class="mu">(along the cords)</span></li>
+<li><a href="https://www.printables.com/model/124389-cable-tag-set">Cable name tags</a> <span class="mu">(on each cord)</span></li>
+<li><a href="https://makerworld.com/models/1287696">Headset stand (Quest 3 / 3S)</a> <span class="mu">(VR charger shelf)</span></li>
+<li><a href="https://www.printables.com/model/664262-desk-headphones-hook-easy-to-print-multiple-varian">Headphone desk hook</a> <span class="mu">(front of the desk)</span></li>
+<li><a href="https://makerworld.com/models/2926008">Wall phone holder with cable slot</a> <span class="mu">(wall by your pillow)</span></li>
+<li><a href="https://makerworld.com/en/models/1299973">Filament scrap bin (check it fits your printer)</a> <span class="mu">(new table)</span></li>
+<li><a href="https://makerworld.com/models/640718">Dry box spool holder (needs an IKEA 365+ 10.6 L box)</a> <span class="mu">(top of the cabinet)</span></li>
+<li><a href="https://www.printables.com/model/432024-gridfinity-pressure-fit-collection">Drawer organizers (Gridfinity)</a> <span class="mu">(inside the dresser)</span></li>
+<li><a href="https://makerworld.com/en/models/1282310-hex-shelf-modular-wall-system">Hex shelf</a> <span class="mu">(left wall)</span></li>
+</ol>
+<p class="mu">Orange pieces in the 3D view are the new prints. Shapes are simplified, so check each model page for sizes before printing.</p>
+</section>
+</main>
+
+<script>
+const R=144,H=96;
+const C={bed:'#7132ec',desk:'#d85a46',dr:'#e09032',cab:'#eecd60',pr:'#3a3a40',wood:'#b98b5e',hsw:'#e08f30',bin:'#8a8f99',white:'#fafafa',win:'#76c2f0',dark:'#222'};
+/* floor footprints: [label,x,y,w,d,color] */
+const OLD=[['Dresser',0,39,34,34,C.dr],['Desk + printer',0,75,36,66,C.desk],['Bed',71,43,73,47,C.bed],['Cabinet',113,100,28,34,C.cab]];
+const NEW=[['Bed',71,0,73,47,C.bed],['Dresser',37,0,34,34,C.dr],['Desk',108,48,36,66,C.desk],['New table',104.6,114,39.4,23.6,C.wood],['Cabinet',0,110,28,34,C.cab]];
+const S=(t,a,c='')=>`<${t} ${Object.entries(a).map(([k,v])=>`${k}="${v}"`).join(' ')}>${c}</${t}>`;
+const rect=(x,y,w,h,f,x2={})=>S('rect',{x,y,width:w,height:h,fill:f,...x2});
+const txt=(x,y,s,f='#fff',z=5)=>S('text',{x,y,fill:f,'font-size':z,'text-anchor':'middle'},s);
+const CORDS=[
+ ['n',[42,5,52],[36,3,51],[36,1,48],[36,1,14]],
+ ['e',[131,54,32],[142,56,32],[142,62,25],[129,62,24]],
+ ['e',[138,79,34],[142,77,30],[142,66,25],[129,65,24]],
+ ['e',[128,58,23],[142,54,22],[143,52,14]],
+ ['e',[124,136,31],[109,138,31],[107,138,26]],
+ ['e',[108,138,25],[141,139,24],[143,139,14]],
+ ['s',[29,124,42],[32,132,44],[34,142,40],[34,143,16]],
+ ['w',[3,80,22],[1,80,18],[1,82,12],[1,94,12]]
+];
+function plan(old){
+ let o=rect(0,0,R,R,'#c5c5c5')+rect(37,-4,74,5,C.win)+rect(-4,2,5,32,C.white,{stroke:'#777','stroke-width':.5})+rect(42,143,70,6,C.white,{stroke:'#777','stroke-width':.5})+txt(74,-5,'Window','var(--tx)')+txt(77,140,'Closet','#222')+txt(10,20,'Door','#222');
+ if(!old)o+=rect(28,47,76.6,97,'#7fce8f',{opacity:.75})+txt(66,95,'VR area','#111',7)+txt(66,104,'6.4 × 8 ft','#111',5)+txt(77,140,'Closet (sliding)','#111');
+ if(!old)o+=rect(0,45,8,54,'#222')+txt(19,74,'Hex shelf','#222',4);
+ (old?OLD:NEW).forEach(([n,x,y,w,d,c])=>{
+  o+=rect(x,y,w,d,c,{stroke:'#222','stroke-width':.4});
+  const tc=c==C.cab||c==C.dr?'#222':'#fff';
+  o+=txt(x+w/2,y+d/2+2,n,tc,n=='Desk + printer'?4:5);
+ });
+ if(!old){CORDS.forEach(([w,...q])=>{const e=q[q.length-1];o+=S('polyline',{points:q.map(a=>a[0]+','+a[1]).join(' '),fill:'none',stroke:'#111','stroke-width':1})+S('circle',{cx:e[0],cy:e[1],r:2,fill:'#e11',stroke:'#fff','stroke-width':.5})});}
+ document.getElementById('plan').innerHTML=o;
+ const free=l=>Math.round((R*R-l.reduce((s,a)=>s+a[3]*a[4],0))/144);
+ document.getElementById('stat').innerHTML=`Open floor: about <b>${free(OLD)} sq ft now, ${free(NEW)} sq ft</b> with the new table added.`;
+ bNew.classList.toggle('on',!old);bOld.classList.toggle('on',old);
+}
+bNew.onclick=()=>plan(false);bOld.onclick=()=>plan(true);plan(false);
+
+const HS=10.83,HH=HS*Math.sqrt(3)/2,HEX=[[88,47.4],[71.8,56.8],[55.6,66.1],[55.6,47.4]];
+const hexPts=([y,z])=>[[HS,0],[HS/2,HH],[-HS/2,HH],[-HS,0],[-HS/2,-HH],[HS/2,-HH]].map(([a,b])=>[y+a,z+b]);
+/* elevations: u = along wall, z = up */
+function elev(id,items){
+ let o=rect(0,0,R,H,'#c5c5c5');
+ items.forEach(([n,u,z,w,h,c])=>{
+  if(c=='hex'){
+   o+=rect(u,H-z-h,w,h,'#999');
+   for(let r=0,y=3;y<h-2;r++,y+=3.9)for(let x=3+(r%2)*2.25;x<w-2;x+=4.5){
+    const p=[...Array(6)].map((_,i)=>{const a=Math.PI/3*i+Math.PI/6;return (u+x+2.3*Math.cos(a))+','+(H-z-h+y+2.3*Math.sin(a))}).join(' ');
+    o+=S('polygon',{points:p,fill:'none',stroke:(x*7+r)%11<1?C.hsw:'#222','stroke-width':.6});
+   }
+  }else o+=rect(u,H-z-h,w,h,c,{stroke:'#222','stroke-width':.3});
+  if(n&&c!='hex')o+=txt(u+w/2,H-z-h/2+1.5,n,c==C.cab||c==C.dr||c==C.white||c=='hex'?'#111':'#fff',h<5?3:4);
+ });
+ document.getElementById(id).innerHTML=o+txt(72,101,'12 ft wide · 8 ft tall','var(--mu)',4);
+}
+elev('eR',[['Bed',0,0,47,31,C.bed],['Honeycomb',4,42,40,24,'hex'],['Desk',48,28,66,3,C.desk],['',49,0,2,28,C.desk],['',111,0,2,28,C.desk],['PC',52,31,12,18,C.dark],['Honeycomb',50,54,62,24,'hex'],['Table',114,0,24,30,C.wood],['Printer',116,30,20,20,C.pr]]);
+elev('eL',[['Cabinet',0,0,34,71,C.cab],['Door',110,0,32,80,C.white]]);
+{const el=document.getElementById('eL');HEX.forEach(([y,z])=>{const c=[144-y,z];el.innerHTML+=S('polygon',{points:hexPts(c).map(([u,h])=>u+','+(H-h)).join(' '),fill:'none',stroke:'#222','stroke-width':1.6})+S('line',{x1:c[0]-HS,x2:c[0]+HS,y1:H-z,y2:H-z,stroke:'#222','stroke-width':.9})})}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(()=>{
+const el=document.getElementById('v3');
+if(!window.THREE){el.textContent='The 3D view did not load. The plans below still work.';return}
+let ren;try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){el.textContent='This device cannot show 3D. The plans below still work.';return}
+ren.setPixelRatio(Math.min(devicePixelRatio,2));el.appendChild(ren.domElement);
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,1,2000);
+sc.add(new THREE.HemisphereLight(0xffffff,0x777777,.85));
+const sun=new THREE.DirectionalLight(0xffffff,.35);sun.position.set(-80,200,120);sc.add(sun);
+/* box by plan coords: x,y = floor position, z = height */
+function box(x,y,z,w,d,h,c,g=sc){
+ const geo=new THREE.BoxGeometry(w,h,d),m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:c}));
+ m.position.set(x+w/2-72,z+h/2,y+d/2-72);
+ m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:0x333333})));
+ g.add(m);return m;
+}
+box(0,0,-2,144,144,2,'#c8b9a6');
+const walls={n:new THREE.Group(),s:new THREE.Group(),w:new THREE.Group(),e:new THREE.Group()};
+Object.values(walls).forEach(g=>sc.add(g));
+const W='#d6d6d6';
+box(0,-2,0,144,2,96,W,walls.n);box(0,144,0,144,2,96,W,walls.s);box(-2,0,0,2,144,96,W,walls.w);box(144,0,0,2,144,96,W,walls.e);
+box(37,0,19,74,.6,64,C.win,walls.n);
+box(0,2,0,.6,32,80,C.white,walls.w);
+box(42,143.4,0,70,.6,80,C.white,walls.s);
+/* VR area */
+box(28,47,0,76.6,97,.3,'#7fce8f');
+/* bed */
+box(71,0,0,73,47,19,C.wood);box(73,0,19,71,45,12,C.bed);box(74,5,31,14,34,5,C.white);
+box(0,110,0,28,34,71,C.cab);
+box(37,0,0,34,34,50,C.dr);[12,24,36].forEach(z=>box(40,34,z,28,.6,1,'#8a5418'));
+/* desk */
+box(108,48,28,36,66,2,C.desk);[[109,49],[141,49],[109,111],[141,111]].forEach(p=>box(p[0],p[1],0,2,2,28,C.desk));
+box(136,66,34,2,26,15,C.dark);box(139,77,30,2,4,8,C.dark);box(120,70,30,7,18,1,'#eee');box(122,50,30,18,8,18,C.dark);
+box(110,72,17,16,16,3,'#444');box(123,72,20,3,16,20,'#444');box(116,78,0,4,4,17,'#444');
+/* new table: spools and drawers face the room */
+box(104.6,114,28,39.4,23.6,2,'#8a5a30');[[104.6,114],[142,114],[104.6,135.6],[142,135.6]].forEach(p=>box(p[0],p[1],0,2,2,28,C.dark));
+[3,15].forEach(z=>{box(106,115,z,36,21,1,C.dark);['#e88','#c6d','#8be','#e55','#eee','#fa4','#6c8','#77d','#dd5'].forEach((c,i)=>box(108+i*3.7,116,z+1,3,8,8,c))});
+/* printer */
+[[114,116],[114,134],[132,116],[132,134]].forEach(p=>box(p[0],p[1],30,2,2,20,C.dark));
+box(114,116,30,20,20,3,C.pr);box(114,116,48,20,20,2,C.pr);box(118,120,33,12,12,1,C.hsw);
+/* honeycomb panels: axis along y on a side wall */
+function hex(g,x,y0,z0,len,ht){
+ box(x<72?0:143.4,y0,z0,.6,len,ht,'#9a9a9a',g);
+ const dark=new THREE.LineBasicMaterial({color:0x151515}),or=new THREE.LineBasicMaterial({color:0xe07a10});let n=0;
+ for(let r=0,z=3;z<ht-2;r++,z+=3.9)for(let y=3+(r%2)*2.25;y<len-2;y+=4.5,n++){
+  const p=[...Array(7)].map((_,i)=>{const a=Math.PI/3*i+Math.PI/6;return new THREE.Vector3(x-72,z0+z+2.3*Math.sin(a),y0+y+2.3*Math.cos(a)-72)});
+  g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(p),n%9==4?or:dark));
+ }
+}
+hex(walls.e,143,50,54,62,24);hex(walls.e,143,4,42,40,24);
+HEX.forEach(c=>{
+ const v=hexPts(c);v.forEach(([y,z],i)=>{const [y2,z2]=v[(i+1)%6],m=box(0,(y+y2)/2-HS/2,(z+z2)/2-.35,7.9,HS,.7,'#2a2a2e',walls.w);m.rotation.x=-Math.atan2(z2-z,y2-y)});
+ box(0,c[0]-HS,c[1]-.3,7.9,HS*2,.6,'#2a2a2e',walls.w);
+ box(1,c[0]-6,c[1]+.3,5,3,7,'#b44',walls.w);box(1,c[0]-2.5,c[1]+.3,5,2,6,'#48a',walls.w);box(2,c[0]+2,c[1]+.3,4,4,4,'#eee',walls.w);
+});
+/* powered things */
+const dif=new THREE.Mesh(new THREE.CylinderGeometry(3,3.6,6,20),new THREE.MeshLambertMaterial({color:'#e8e8ee'}));dif.position.set(43-72,53,5-72);sc.add(dif);
+[0,1,2].forEach(i=>{const m=new THREE.Mesh(new THREE.SphereGeometry(1.6+i*.7,12,10),new THREE.MeshLambertMaterial({color:'#fff',transparent:true,opacity:.45-i*.1}));m.position.set(43-72+i,59+i*4,5-72);sc.add(m)});
+box(122,56,23,8,12,2,'#eee');
+box(105,136,24,4,4,3,'#eee');
+box(0,73,20,8,15,1.5,C.wood,walls.w);box(1,75,21.5,6,11,5,'#f4f4f4',walls.w);box(6.6,76,22.5,1,9,3,'#222',walls.w);
+box(27.6,120,38,1,8,8,'#333');
+CORDS.forEach(([w,...q])=>{
+ const v=q.map(([x,y,z])=>new THREE.Vector3(x-72,z,y-72));
+ for(let i=1;i<v.length;i++){
+  const d=v[i].clone().sub(v[i-1]),m=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,d.length(),8),new THREE.MeshBasicMaterial({color:0x111111}));
+  m.position.copy(v[i-1]).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());const g=w=='w'?walls.w:sc;g.add(m);
+  const j=new THREE.Mesh(new THREE.SphereGeometry(.55,8,6),m.material);j.position.copy(v[i]);g.add(j);
+ }
+ const end=new THREE.Mesh(new THREE.SphereGeometry(1.6,12,10),new THREE.MeshBasicMaterial({color:0xee1111}));end.position.copy(v[v.length-1]);walls[w].add(end);
+});
+/* useful 3D prints */
+const OR='#ff8a00';
+[[58,'#38d'],[68,OR],[78,OR]].forEach(([y,c])=>box(139,y,58,4,7,6,c,walls.e));
+[90,96,102].forEach(y=>{box(140,y,62,3,2,2,OR,walls.e);box(141,y+.5,55,1,1,8,'#555',walls.e)});
+[57,66].forEach(y=>box(121,y,22,11,2,1.5,OR));
+CORDS.forEach(([w,...q])=>q.slice(1,-1).forEach(([x,y,z])=>box(x-1,y-1,z-1,2,2,2,OR,w=='w'?walls.w:sc)));
+[[78,'#111'],[84,'#111']].forEach(([y,c])=>box(3,y-1,26.5,2,2,4,c,walls.w));
+box(105.5,100,24,2.5,3,5,OR);
+const hp=new THREE.Mesh(new THREE.TorusGeometry(4,.9,10,24,Math.PI),new THREE.MeshLambertMaterial({color:'#222'}));hp.position.set(106-72,21,101.5-72);hp.rotation.y=Math.PI/2;sc.add(hp);
+[-4,4].forEach(d=>box(105,100+d,17,3,3,5,'#222'));
+box(77,0,36,6,3,2,OR,walls.n);box(78,1,38,4,1,7,'#222',walls.n);
+box(135,117,30,7,8,6,OR);box(106,128,30,5,5,4,OR);
+box(4,114,71,20,26,11,'#bfe3f5');box(7,118,73,14,7,7,'#e55');box(7,129,73,14,7,7,'#4a6');
+let az=-.75,po=.95,dist=300;
+function draw(){
+ cam.position.set(dist*Math.sin(po)*Math.sin(az),34+dist*Math.cos(po),dist*Math.sin(po)*Math.cos(az));
+ cam.lookAt(0,34,0);
+ walls.e.visible=cam.position.x<72;walls.w.visible=cam.position.x>-72;
+ walls.s.visible=cam.position.z<72;walls.n.visible=cam.position.z>-72;
+ ren.render(sc,cam);
+}
+function size(){const w=el.clientWidth,h=el.clientHeight;ren.setSize(w,h);cam.aspect=w/h;cam.fov=w<h?52:38;cam.updateProjectionMatrix();draw()}
+const pts=new Map();let pinch=0;
+el.onpointerdown=e=>{pts.set(e.pointerId,e);el.setPointerCapture(e.pointerId)};
+el.onpointerup=el.onpointercancel=e=>{pts.delete(e.pointerId);pinch=0};
+el.onpointermove=e=>{
+ const p=pts.get(e.pointerId);if(!p)return;pts.set(e.pointerId,e);
+ if(pts.size>1){const [a,b]=[...pts.values()],d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(pinch)dist=Math.min(600,Math.max(160,dist*pinch/d));pinch=d}
+ else{az-=(e.clientX-p.clientX)*.008;po=Math.min(1.52,Math.max(.05,po-(e.clientY-p.clientY)*.008))}
+ draw();
+};
+el.addEventListener('wheel',e=>{e.preventDefault();dist=Math.min(600,Math.max(160,dist+e.deltaY*.4));draw()},{passive:false});
+[['Corner',-.75,.95],['Workshop',-1.2,.8],['Storage side',1.4,1.1],['Hex shelf',1.57,1.4],['Top down',0,.05]].forEach(([n,a,p])=>{
+ const b=document.createElement('button');b.textContent=n;b.onclick=()=>{az=a;po=p;draw()};document.getElementById('views').appendChild(b);
+});
+addEventListener('resize',size);size();
+})();
+</script>
+</body>
+</html>
